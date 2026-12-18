@@ -1,0 +1,20 @@
+.hello-card {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.hello-card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  color: #1e293b;
+}
+
+.hello-card p {
+  margin: 0;
+  color: #475569;
+}

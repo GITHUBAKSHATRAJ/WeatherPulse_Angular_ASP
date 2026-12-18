@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="weatherpulse.client/weatherpulse.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="WeatherPulse.Server/WeatherPulse.Server.csproj" />
+</Solution>
