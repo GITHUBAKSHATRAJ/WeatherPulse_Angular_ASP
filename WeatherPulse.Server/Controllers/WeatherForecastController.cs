@@ -1,26 +1,30 @@
 using Microsoft.AspNetCore.Mvc;
+using WeatherPulse.Server.Models;
+using WeatherPulse.Server.Services;
 
-namespace WeatherPulse.Server.Controllers
+namespace WeatherPulse.Server.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+public sealed class WeatherForecastController : ControllerBase
 {
-    [ApiController]
-    [Route("[controller]")]
-    public class WeatherForecastController : ControllerBase
-    {
-        private static readonly string[] Summaries =
-        [
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-        ];
+    private readonly IWeatherForecastService _forecastService;
+    private readonly ILogger<WeatherForecastController> _logger;
 
-        [HttpGet(Name = "GetWeatherForecast")]
-        public IEnumerable<WeatherForecast> Get()
-        {
-            return Enumerable.Range(1, 7).Select(index => new WeatherForecast
-            {
-                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-            })
-            .ToArray();
-        }
+    public WeatherForecastController(
+        IWeatherForecastService forecastService,
+        ILogger<WeatherForecastController> logger)
+    {
+        _forecastService = forecastService;
+        _logger = logger;
+    }
+
+    [HttpGet(Name = "GetWeatherForecast")]
+    [ProducesResponseType(typeof(IEnumerable<WeatherForecast>), StatusCodes.Status200OK)]
+    public ActionResult<IEnumerable<WeatherForecast>> Get([FromQuery] int days = 7)
+    {
+        _logger.LogInformation("Fetching {Days}-day weather forecast", days);
+        var forecasts = _forecastService.GetForecasts(days);
+        return Ok(forecasts);
     }
 }

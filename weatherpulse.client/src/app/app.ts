@@ -1,35 +1,29 @@
-import { HttpClient } from '@angular/common/http';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-
-interface WeatherForecast {
-  date: string;
-  temperatureC: number;
-  temperatureF: number;
-  summary: string;
-}
+import { WeatherForecast } from './models/weather-forecast.model';
+import { WeatherService } from './services/weather.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   standalone: false,
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App implements OnInit {
   public forecasts: WeatherForecast[] | null = null;
   public errorMessage: string | null = null;
 
   constructor(
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef
+    private readonly weatherService: WeatherService,
+    private readonly cdr: ChangeDetectorRef
   ) {}
 
-  ngOnInit() {
-    this.getForecasts();
+  ngOnInit(): void {
+    this.loadForecasts();
   }
 
-  getForecasts() {
+  loadForecasts(): void {
     this.errorMessage = null;
-    this.http.get<WeatherForecast[]>('/weatherforecast').subscribe({
+    this.weatherService.getForecasts(7).subscribe({
       next: (result) => {
         this.forecasts = result;
         this.cdr.markForCheck();
@@ -38,12 +32,12 @@ export class App implements OnInit {
         console.error('Unable to load weather forecasts.', error);
         this.errorMessage = 'Unable to load weather forecasts. Please try again later.';
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 
-  refreshForecasts() {
+  refreshForecasts(): void {
     this.forecasts = null;
-    this.getForecasts();
+    this.loadForecasts();
   }
 }

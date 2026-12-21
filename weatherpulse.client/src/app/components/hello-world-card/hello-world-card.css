@@ -1,0 +1,33 @@
+.hello-world-card {
+  max-width: 720px;
+  margin: 0 auto 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+}
+
+.hw-badge {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hello-world-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  color: #0f172a;
+}
+
+.hello-world-card p {
+  margin: 0;
+  color: #334155;
+}
