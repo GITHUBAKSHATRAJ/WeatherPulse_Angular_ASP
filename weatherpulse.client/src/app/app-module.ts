@@ -5,7 +5,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { HelloWorldCard } from './components/hello-world-card/hello-world-card';
-import { Hello } from './hello/hello';
+import { Hello } from './components/hello/hello';
 
 @NgModule({
   declarations: [App, Hello, HelloWorldCard],

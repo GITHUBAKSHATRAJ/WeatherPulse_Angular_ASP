@@ -2,7 +2,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { HelloWorldCard } from './components/hello-world-card/hello-world-card';
-import { Hello } from './hello/hello';
+import { Hello } from './components/hello/hello';
 import { WeatherForecast } from './models/weather-forecast.model';
 
 describe('App', () => {
