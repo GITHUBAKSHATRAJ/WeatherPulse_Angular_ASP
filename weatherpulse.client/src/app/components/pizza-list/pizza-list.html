@@ -1,0 +1,40 @@
+<section class="pizza-section" aria-labelledby="pizzaHeading">
+  <h2 id="pizzaHeading">ContosoPizza Menu (EF Core SQLite)</h2>
+  <p class="description">Live pizza inventory persisted in SQLite via ASP.NET Core &amp; Entity Framework Core.</p>
+
+  <p *ngIf="pizzas === null && !errorMessage" class="status" role="status">
+    Loading ContosoPizza menu...
+  </p>
+  <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="pizzas?.length === 0" class="status">No pizzas in database. Add one above!</p>
+
+  <table *ngIf="pizzas && pizzas.length > 0" aria-labelledby="pizzaHeading">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Pizza Name</th>
+        <th scope="col">Gluten-Free</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pizza of pizzas">
+        <td>{{ pizza.id }}</td>
+        <td>{{ pizza.name }}</td>
+        <td>
+          <span class="badge" [class.badge-gf]="pizza.isGlutenFree">
+            {{ pizza.isGlutenFree ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button type="button" class="btn-toggle" (click)="onToggle(pizza)">
+            Toggle GF
+          </button>
+          <button type="button" class="btn-delete" (click)="onDelete(pizza.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

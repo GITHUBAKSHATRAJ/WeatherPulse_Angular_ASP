@@ -1,0 +1,77 @@
+.pizza-section {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  overflow-x: auto;
+}
+
+.description {
+  margin: 0 0 1rem;
+  color: #475569;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+}
+
+thead {
+  border-bottom: 2px solid #334155;
+}
+
+tbody tr:nth-child(even) {
+  background: #f3f5f7;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-gf {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-toggle,
+.btn-delete {
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-toggle {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.btn-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status {
+  color: #555;
+}
+
+.error {
+  color: #b42318;
+}

@@ -1,0 +1,52 @@
+.weather-forecast {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  overflow-x: auto;
+}
+
+.description {
+  margin: 0 0 1rem;
+  color: #475569;
+}
+
+.refresh-btn {
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 1.15rem;
+  border: none;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-btn:hover {
+  background: #115e59;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+}
+
+thead {
+  border-bottom: 2px solid #334155;
+}
+
+tbody tr:nth-child(even) {
+  background: #f3f5f7;
+}
+
+.status {
+  color: #555;
+}
+
+.error {
+  color: #b42318;
+}

@@ -1,0 +1,15 @@
+<form class="pizza-form" (ngSubmit)="onSubmit()">
+  <input
+    type="text"
+    name="pizzaName"
+    [(ngModel)]="name"
+    placeholder="New pizza name (e.g., Margherita)..."
+    minlength="2"
+    required
+  />
+  <label class="gf-check">
+    <input type="checkbox" name="isGlutenFree" [(ngModel)]="isGlutenFree" />
+    Gluten-Free
+  </label>
+  <button type="submit" [disabled]="name.trim().length < 2">Add Pizza</button>
+</form>
